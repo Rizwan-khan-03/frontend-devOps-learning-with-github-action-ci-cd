@@ -1,0 +1,47 @@
+# Workflow ka display name
+name: Conditional Execution Learning
+
+# Manual execution
+on:
+  workflow_dispatch:
+
+# Workflow jobs
+jobs:
+
+  # Job 1: Conditional execution practice
+  conditional-job:
+
+    # GitHub-hosted Ubuntu runner
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1: Successful command
+      - name: Step 1 - Success
+        run: echo "Step 1 executed successfully"
+
+      # Step 2: Intentional failure
+      - name: Step 2 - Failure Test
+
+        # exit 1 command ko failure status ke saath terminate karta hai
+        run: exit 1
+
+      # Step 3: Execute only when previous steps succeed
+      - name: Step 3 - Success Condition
+        if: success()
+        run: echo "All previous steps successful"
+
+      # Step 4: Execute when failure occurs
+      - name: Step 4 - Failure Condition
+        if: failure()
+        run: echo "A previous step failed"
+
+      # Step 5: Execute regardless of previous step results
+      - name: Step 5 - Always Condition
+        if: always()
+        run: echo "This step executes even after failure"
+
+      # Step 6: Execute when workflow is cancelled
+      - name: Step 6 - Cancelled Condition
+        if: cancelled()
+        run: echo "Workflow was cancelled"
