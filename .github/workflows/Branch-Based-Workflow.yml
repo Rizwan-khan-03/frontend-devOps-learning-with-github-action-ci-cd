@@ -1,0 +1,51 @@
+name: Branch Based CI
+
+on:
+  push:
+    branches:
+      - develop
+      - master
+
+  pull_request:
+    branches:
+      - develop
+
+  workflow_dispatch:
+
+jobs:
+
+  # Development job
+  dev-job:
+
+    # Sirf develop branch par push hone par execute hoga
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Development Check
+        run: echo "Running Development CI"
+
+  # Production validation job
+  prod-job:
+
+    # Sirf master branch par push hone par execute hoga
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Production Check
+        run: echo "Running Production Validation"
+
+  # Pull Request validation job
+  pr-job:
+
+    # Sirf Pull Request event par execute hoga
+    if: github.event_name == 'pull_request'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pull Request Check
+        run: echo "Running Pull Request Validation"

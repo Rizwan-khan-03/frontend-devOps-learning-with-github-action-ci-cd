@@ -1,26 +1,51 @@
+# GitHub Actions workflow ka display name
 name: Second Work Flow
 
+# Workflow trigger configuration
 on:
-  push:
-  workflow_dispatch: 
 
+  # Repository mein code push hone par automatically execute hoga
+  push:
+
+  # GitHub Actions tab se manually execute kar sakte hain
+  workflow_dispatch:
+
+# Workflow ke andar jobs define karte hain
 jobs:
+
+  # JOB 1: Sabse pehle execute hoga
   hello-job:
+
+    # Ubuntu Linux runner use karega
     runs-on: ubuntu-latest
 
+    # Job ke execution steps
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v3
 
+      # Step 1: Repository ka code checkout karna
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Terminal par message print karna
       - name: Hello Job
         run: echo "This is hello job"
 
+  # JOB 2: Pehla job successful hone ke baad execute hoga
   by-job:
+
+    # Dependency: hello-job successfully complete hona chahiye
+    needs: hello-job
+
+    # Separate Ubuntu Linux runner use karega
     runs-on: ubuntu-latest
 
+    # Job ke execution steps
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v3
 
+      # Step 1: Repository ka code checkout karna
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Terminal par message print karna
       - name: Good Bye Job
         run: echo "This is second work flow"
