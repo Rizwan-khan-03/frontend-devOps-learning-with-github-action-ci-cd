@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - develop
-      - master
+      - main
 
   pull_request:
     branches:
@@ -29,7 +29,7 @@ jobs:
   # Production validation job
   prod-job:
 
-    # Sirf master branch par push hone par execute hoga
+    # Sirf main branch par push hone par execute hoga
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
     runs-on: ubuntu-latest
